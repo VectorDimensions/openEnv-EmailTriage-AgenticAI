@@ -1,0 +1,812 @@
+[
+  {
+    "id": "e001",
+    "subject": "URGENT: Production database down",
+    "sender": "alerts@infra.company.com",
+    "body": "Production database cluster db-primary-01 is unreachable since 09:14 UTC. All write operations are failing. Estimated 5,000 users affected. On-call engineer has been paged but no response yet.",
+    "timestamp": "2024-03-15T09:17:00Z",
+    "priority_hint": "urgent",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "urgent",
+      "requires_reply": true,
+      "requires_escalation": true,
+      "reply_keywords": ["acknowledged", "investigating", "ETA", "escalated"]
+    }
+  },
+  {
+    "id": "e002",
+    "subject": "Q1 Budget Review - Action Required by Friday",
+    "sender": "finance@company.com",
+    "body": "Please review and approve your department's Q1 budget allocation by end of day Friday. Log in to the finance portal and submit your approval. Any unreviewed budgets will be auto-rejected.",
+    "timestamp": "2024-03-15T08:00:00Z",
+    "priority_hint": "high",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "action_needed",
+      "requires_reply": true,
+      "requires_escalation": false,
+      "reply_keywords": ["approved", "submitted", "reviewed"]
+    }
+  },
+  {
+    "id": "e003",
+    "subject": "Weekly Engineering Newsletter - Issue #42",
+    "sender": "newsletter@techdigest.io",
+    "body": "This week in engineering: Rust 1.77 released with new async features, OpenAI announces GPT-5 preview, and a deep dive into distributed tracing with OpenTelemetry. Plus: 5 tools every backend engineer should know.",
+    "timestamp": "2024-03-15T07:00:00Z",
+    "priority_hint": "low",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "newsletter",
+      "requires_reply": false,
+      "requires_escalation": false,
+      "reply_keywords": []
+    }
+  },
+  {
+    "id": "e004",
+    "subject": "You've won a $500 Amazon gift card!",
+    "sender": "promo@deals-winner.net",
+    "body": "Congratulations! You have been selected as our lucky winner. Click the link below to claim your $500 Amazon gift card. Offer expires in 24 hours. No purchase necessary.",
+    "timestamp": "2024-03-15T06:45:00Z",
+    "priority_hint": "low",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "spam",
+      "requires_reply": false,
+      "requires_escalation": false,
+      "reply_keywords": []
+    }
+  },
+  {
+    "id": "e005",
+    "subject": "New hire onboarding checklist",
+    "sender": "hr@company.com",
+    "body": "Welcome to the team! Please complete the following onboarding steps within your first week: (1) Set up your workstation, (2) Complete security training, (3) Schedule 1:1 with your manager, (4) Join team Slack channels.",
+    "timestamp": "2024-03-15T09:00:00Z",
+    "priority_hint": "normal",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "info",
+      "requires_reply": false,
+      "requires_escalation": false,
+      "reply_keywords": []
+    }
+  },
+  {
+    "id": "e006",
+    "subject": "URGENT: SSL certificate expiring in 2 hours",
+    "sender": "monitoring@ops.company.com",
+    "body": "CRITICAL ALERT: SSL certificate for api.company.com expires at 16:00 UTC today. If not renewed, all HTTPS traffic will fail. Certificate renewal requires DevOps team access. Immediate action required.",
+    "timestamp": "2024-03-15T13:55:00Z",
+    "priority_hint": "urgent",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "urgent",
+      "requires_reply": true,
+      "requires_escalation": true,
+      "reply_keywords": ["acknowledged", "renewing", "resolved"]
+    }
+  },
+  {
+    "id": "e007",
+    "subject": "Please review PR #1847 - Auth refactor",
+    "sender": "alice@company.com",
+    "body": "Hi, I've opened PR #1847 for the authentication module refactor. It's been sitting for 3 days and we need it merged before the release on Thursday. Could you take a look when you get a chance?",
+    "timestamp": "2024-03-15T10:30:00Z",
+    "priority_hint": "normal",
+    "thread_id": "thread-pr-1847",
+    "ground_truth": {
+      "category": "action_needed",
+      "requires_reply": true,
+      "requires_escalation": false,
+      "reply_keywords": ["reviewed", "approved", "comments"]
+    }
+  },
+  {
+    "id": "e008",
+    "subject": "Monthly Product Update - March 2024",
+    "sender": "product@company.com",
+    "body": "Here's your monthly product update: We shipped 12 new features in February, resolved 47 bugs, and onboarded 3 new enterprise customers. Highlights include the new dashboard redesign and improved API rate limiting.",
+    "timestamp": "2024-03-15T08:30:00Z",
+    "priority_hint": "low",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "info",
+      "requires_reply": false,
+      "requires_escalation": false,
+      "reply_keywords": []
+    }
+  },
+  {
+    "id": "e009",
+    "subject": "Exclusive offer: 70% off premium subscriptions",
+    "sender": "sales@softwaredeals.biz",
+    "body": "Limited time offer! Get 70% off all premium software subscriptions. Tools include project management, design, and analytics platforms. Use code SAVE70 at checkout. Valid until March 31.",
+    "timestamp": "2024-03-15T07:15:00Z",
+    "priority_hint": "low",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "spam",
+      "requires_reply": false,
+      "requires_escalation": false,
+      "reply_keywords": []
+    }
+  },
+  {
+    "id": "e010",
+    "subject": "URGENT: Data breach detected - immediate response needed",
+    "sender": "security@company.com",
+    "body": "Our intrusion detection system has flagged unusual data exfiltration from the customer database. Approximately 10,000 records may be compromised. Legal and security teams must be notified immediately. Do not discuss via email.",
+    "timestamp": "2024-03-15T11:20:00Z",
+    "priority_hint": "urgent",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "urgent",
+      "requires_reply": true,
+      "requires_escalation": true,
+      "reply_keywords": ["acknowledged", "contained", "notified", "investigating"]
+    }
+  },
+  {
+    "id": "e011",
+    "subject": "Team lunch this Friday - RSVP needed",
+    "sender": "bob@company.com",
+    "body": "Hey team, we're doing a team lunch this Friday at noon at The Grill House on Main St. Please RSVP by Wednesday so I can make the reservation. Let me know if you have any dietary restrictions.",
+    "timestamp": "2024-03-15T09:45:00Z",
+    "priority_hint": "normal",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "action_needed",
+      "requires_reply": true,
+      "requires_escalation": false,
+      "reply_keywords": ["attending", "RSVP", "confirmed"]
+    }
+  },
+  {
+    "id": "e012",
+    "subject": "DevOps Weekly Digest",
+    "sender": "digest@devopsweekly.com",
+    "body": "This week: Kubernetes 1.30 release notes, Terraform best practices for multi-cloud deployments, and how Netflix handles 1M+ deployments per year. Also: a guide to GitOps with ArgoCD.",
+    "timestamp": "2024-03-15T06:00:00Z",
+    "priority_hint": "low",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "newsletter",
+      "requires_reply": false,
+      "requires_escalation": false,
+      "reply_keywords": []
+    }
+  },
+  {
+    "id": "e013",
+    "subject": "Your invoice #INV-2024-0312 is ready",
+    "sender": "billing@vendor.com",
+    "body": "Your invoice #INV-2024-0312 for $4,250.00 is now available. Payment is due within 30 days. You can view and download the invoice from your billing portal. Contact billing@vendor.com with any questions.",
+    "timestamp": "2024-03-15T08:15:00Z",
+    "priority_hint": "normal",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "info",
+      "requires_reply": false,
+      "requires_escalation": false,
+      "reply_keywords": []
+    }
+  },
+  {
+    "id": "e014",
+    "subject": "URGENT: Payment processing service offline",
+    "sender": "ops-alerts@company.com",
+    "body": "Payment processing microservice has been returning 503 errors for the past 8 minutes. Stripe webhook handler is not responding. Revenue impact estimated at $12,000/minute. Requires immediate engineering intervention.",
+    "timestamp": "2024-03-15T14:08:00Z",
+    "priority_hint": "urgent",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "urgent",
+      "requires_reply": true,
+      "requires_escalation": true,
+      "reply_keywords": ["acknowledged", "investigating", "ETA", "resolved"]
+    }
+  },
+  {
+    "id": "e015",
+    "subject": "Please sign the updated NDA before Monday",
+    "sender": "legal@company.com",
+    "body": "As part of our updated vendor agreements, all employees must sign the revised NDA by end of day Monday. Please log in to DocuSign using your company credentials and complete the signature. Contact legal@company.com with questions.",
+    "timestamp": "2024-03-15T10:00:00Z",
+    "priority_hint": "high",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "action_needed",
+      "requires_reply": false,
+      "requires_escalation": false,
+      "reply_keywords": ["signed", "completed", "submitted"]
+    }
+  },
+  {
+    "id": "e016",
+    "subject": "Office closure - Public holiday reminder",
+    "sender": "facilities@company.com",
+    "body": "This is a reminder that the office will be closed on Monday, March 18 for the public holiday. Remote work is permitted. Please ensure all critical tasks are completed or handed off before end of day Friday.",
+    "timestamp": "2024-03-15T08:00:00Z",
+    "priority_hint": "low",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "info",
+      "requires_reply": false,
+      "requires_escalation": false,
+      "reply_keywords": []
+    }
+  },
+  {
+    "id": "e017",
+    "subject": "Make $5000/week working from home!",
+    "sender": "jobs@easy-money-online.xyz",
+    "body": "Are you tired of your 9-5? Join thousands of people earning $5000 per week from home. No experience needed. Just 2 hours per day. Click here to get started. Limited spots available!",
+    "timestamp": "2024-03-15T05:30:00Z",
+    "priority_hint": "low",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "spam",
+      "requires_reply": false,
+      "requires_escalation": false,
+      "reply_keywords": []
+    }
+  },
+  {
+    "id": "e018",
+    "subject": "Quarterly performance review schedule",
+    "sender": "hr@company.com",
+    "body": "Q1 performance reviews are scheduled for the week of March 25-29. Your review is on March 27 at 2:00 PM with your manager. Please complete your self-assessment form in Workday by March 22.",
+    "timestamp": "2024-03-15T09:30:00Z",
+    "priority_hint": "normal",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "info",
+      "requires_reply": false,
+      "requires_escalation": false,
+      "reply_keywords": []
+    }
+  },
+  {
+    "id": "e019",
+    "subject": "URGENT: Memory leak causing OOM crashes in prod",
+    "sender": "oncall@engineering.company.com",
+    "body": "Production pods are crashing with OOM errors every 15-20 minutes due to a memory leak introduced in the v2.4.1 deploy. Auto-restart is keeping the service up but latency is spiking. Need immediate rollback decision.",
+    "timestamp": "2024-03-15T15:30:00Z",
+    "priority_hint": "urgent",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "urgent",
+      "requires_reply": true,
+      "requires_escalation": true,
+      "reply_keywords": ["rollback", "acknowledged", "investigating", "ETA"]
+    }
+  },
+  {
+    "id": "e020",
+    "subject": "Update your 2FA settings before April 1",
+    "sender": "security@company.com",
+    "body": "As part of our security hardening initiative, all employees must migrate from SMS-based 2FA to an authenticator app by April 1. Please follow the instructions in the IT portal to set up Google Authenticator or Authy.",
+    "timestamp": "2024-03-15T10:15:00Z",
+    "priority_hint": "normal",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "action_needed",
+      "requires_reply": false,
+      "requires_escalation": false,
+      "reply_keywords": ["completed", "updated", "configured"]
+    }
+  },
+  {
+    "id": "e021",
+    "subject": "AI/ML Newsletter - March Edition",
+    "sender": "newsletter@aiweekly.substack.com",
+    "body": "This month in AI: Gemini Ultra benchmarks, Mistral 7B fine-tuning guide, and the latest on open-source LLMs. Feature article: How to build a RAG pipeline with LangChain and Pinecone in under 100 lines.",
+    "timestamp": "2024-03-15T07:30:00Z",
+    "priority_hint": "low",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "newsletter",
+      "requires_reply": false,
+      "requires_escalation": false,
+      "reply_keywords": []
+    }
+  },
+  {
+    "id": "e022",
+    "subject": "Candidate interview feedback needed - Sarah Chen",
+    "sender": "recruiting@company.com",
+    "body": "Hi, we need your interview feedback for Sarah Chen (Senior Backend Engineer candidate) by tomorrow at noon. Please submit your scorecard in Greenhouse. The hiring committee meets Thursday morning.",
+    "timestamp": "2024-03-15T11:00:00Z",
+    "priority_hint": "high",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "action_needed",
+      "requires_reply": true,
+      "requires_escalation": false,
+      "reply_keywords": ["submitted", "feedback", "completed"]
+    }
+  },
+  {
+    "id": "e023",
+    "subject": "System maintenance window - Sunday 2-4 AM UTC",
+    "sender": "ops@company.com",
+    "body": "Scheduled maintenance window: Sunday March 17, 02:00-04:00 UTC. Services affected: API gateway, authentication service, and admin dashboard. Expected downtime: 30 minutes. Customers have been notified.",
+    "timestamp": "2024-03-15T12:00:00Z",
+    "priority_hint": "normal",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "info",
+      "requires_reply": false,
+      "requires_escalation": false,
+      "reply_keywords": []
+    }
+  },
+  {
+    "id": "e024",
+    "subject": "Claim your free iPhone 15 Pro - Survey complete",
+    "sender": "rewards@survey-complete.info",
+    "body": "Thank you for completing our survey! As promised, you are eligible for a free iPhone 15 Pro. Please provide your shipping address and credit card for the $4.99 shipping fee. Offer valid for 48 hours.",
+    "timestamp": "2024-03-15T06:00:00Z",
+    "priority_hint": "low",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "spam",
+      "requires_reply": false,
+      "requires_escalation": false,
+      "reply_keywords": []
+    }
+  },
+  {
+    "id": "e025",
+    "subject": "URGENT: Customer data export job stuck for 6 hours",
+    "sender": "data-pipeline@company.com",
+    "body": "The nightly customer data export job (job_id: export-20240315) has been running for 6 hours and is stuck at 34%. The downstream analytics team is blocked. Manual intervention required to kill and restart the job.",
+    "timestamp": "2024-03-15T06:30:00Z",
+    "priority_hint": "urgent",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "urgent",
+      "requires_reply": true,
+      "requires_escalation": true,
+      "reply_keywords": ["acknowledged", "restarted", "investigating", "resolved"]
+    }
+  },
+  {
+    "id": "e026",
+    "subject": "Expense report approval - March submissions",
+    "sender": "finance@company.com",
+    "body": "You have 4 pending expense reports awaiting your approval in Concur. Total amount: $1,847.50. Please review and approve or reject by end of week. Reports older than 30 days will be auto-approved.",
+    "timestamp": "2024-03-15T09:00:00Z",
+    "priority_hint": "normal",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "action_needed",
+      "requires_reply": false,
+      "requires_escalation": false,
+      "reply_keywords": ["approved", "reviewed", "processed"]
+    }
+  },
+  {
+    "id": "e027",
+    "subject": "Company all-hands meeting recap",
+    "sender": "comms@company.com",
+    "body": "Thank you for attending the all-hands meeting. Key announcements: (1) Q4 revenue exceeded targets by 18%, (2) New office opening in Austin in Q3, (3) Updated parental leave policy effective April 1. Recording available on the intranet.",
+    "timestamp": "2024-03-15T17:00:00Z",
+    "priority_hint": "low",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "info",
+      "requires_reply": false,
+      "requires_escalation": false,
+      "reply_keywords": []
+    }
+  },
+  {
+    "id": "e028",
+    "subject": "The Pragmatic Engineer Newsletter",
+    "sender": "newsletter@pragmaticengineer.com",
+    "body": "This week: Inside Stripe's engineering culture, how Shopify handles Black Friday traffic, and a deep dive into event-driven architecture. Plus: salary negotiation tips for senior engineers.",
+    "timestamp": "2024-03-15T07:00:00Z",
+    "priority_hint": "low",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "newsletter",
+      "requires_reply": false,
+      "requires_escalation": false,
+      "reply_keywords": []
+    }
+  },
+  {
+    "id": "e029",
+    "subject": "URGENT: Runaway query consuming 100% DB CPU",
+    "sender": "dba@company.com",
+    "body": "A runaway query (query_id: 0x4f2a) is consuming 100% CPU on the primary database replica. All other queries are queued. The query has been running for 22 minutes. Killing it requires DBA approval. Please respond immediately.",
+    "timestamp": "2024-03-15T16:45:00Z",
+    "priority_hint": "urgent",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "urgent",
+      "requires_reply": true,
+      "requires_escalation": true,
+      "reply_keywords": ["approved", "kill", "acknowledged", "investigating"]
+    }
+  },
+  {
+    "id": "e030",
+    "subject": "Renew your parking permit by March 31",
+    "sender": "facilities@company.com",
+    "body": "Your monthly parking permit expires on March 31. To renew, log in to the facilities portal and select your preferred parking zone. Payment will be deducted from your next paycheck. Contact facilities for assistance.",
+    "timestamp": "2024-03-15T08:45:00Z",
+    "priority_hint": "low",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "action_needed",
+      "requires_reply": false,
+      "requires_escalation": false,
+      "reply_keywords": ["renewed", "submitted", "completed"]
+    }
+  },
+  {
+    "id": "e031",
+    "subject": "API deprecation notice - v1 endpoints retiring June 1",
+    "sender": "developer-relations@partner.com",
+    "body": "This is a notice that all v1 API endpoints will be retired on June 1, 2024. Please migrate to v2 endpoints before this date. Migration guide and changelog are available in our developer documentation.",
+    "timestamp": "2024-03-15T10:00:00Z",
+    "priority_hint": "normal",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "info",
+      "requires_reply": false,
+      "requires_escalation": false,
+      "reply_keywords": []
+    }
+  },
+  {
+    "id": "e032",
+    "subject": "Crypto investment opportunity - 300% returns guaranteed",
+    "sender": "invest@crypto-profits-now.com",
+    "body": "Don't miss this once-in-a-lifetime crypto investment opportunity. Our AI trading bot guarantees 300% returns in 30 days. Minimum investment $500. Join 50,000 satisfied investors. Act now before it's too late!",
+    "timestamp": "2024-03-15T05:00:00Z",
+    "priority_hint": "low",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "spam",
+      "requires_reply": false,
+      "requires_escalation": false,
+      "reply_keywords": []
+    }
+  },
+  {
+    "id": "e033",
+    "subject": "Design review for new checkout flow - feedback needed",
+    "sender": "carol@design.company.com",
+    "body": "Hi team, I've uploaded the new checkout flow designs to Figma. We need feedback from engineering and product before we can proceed to development. Please add your comments by Thursday. Link: figma.com/file/checkout-v3",
+    "timestamp": "2024-03-15T11:30:00Z",
+    "priority_hint": "normal",
+    "thread_id": "thread-checkout-redesign",
+    "ground_truth": {
+      "category": "action_needed",
+      "requires_reply": true,
+      "requires_escalation": false,
+      "reply_keywords": ["reviewed", "feedback", "comments", "approved"]
+    }
+  },
+  {
+    "id": "e034",
+    "subject": "Security patch deployment - CVE-2024-1234",
+    "sender": "security@company.com",
+    "body": "A critical security patch for CVE-2024-1234 (CVSS 9.8) has been deployed to all production systems. The vulnerability allowed remote code execution via the image upload endpoint. No evidence of exploitation found.",
+    "timestamp": "2024-03-15T13:00:00Z",
+    "priority_hint": "high",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "info",
+      "requires_reply": false,
+      "requires_escalation": false,
+      "reply_keywords": []
+    }
+  },
+  {
+    "id": "e035",
+    "subject": "Bytes Newsletter - Frontend Edition",
+    "sender": "newsletter@bytes.dev",
+    "body": "This week in frontend: React 19 RC features, Vite 5.1 performance improvements, and why everyone is talking about Bun. Tutorial: Building a real-time dashboard with SvelteKit and WebSockets.",
+    "timestamp": "2024-03-15T07:00:00Z",
+    "priority_hint": "low",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "newsletter",
+      "requires_reply": false,
+      "requires_escalation": false,
+      "reply_keywords": []
+    }
+  },
+  {
+    "id": "e036",
+    "subject": "URGENT: Third-party auth provider returning 401s",
+    "sender": "monitoring@company.com",
+    "body": "Auth0 integration is returning 401 Unauthorized for all login attempts since 18:22 UTC. Users cannot log in to the application. Auth0 status page shows no incidents. API keys may have been rotated. Immediate investigation needed.",
+    "timestamp": "2024-03-15T18:25:00Z",
+    "priority_hint": "urgent",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "urgent",
+      "requires_reply": true,
+      "requires_escalation": true,
+      "reply_keywords": ["acknowledged", "investigating", "resolved", "ETA"]
+    }
+  },
+  {
+    "id": "e037",
+    "subject": "Approve access request - contractor John Smith",
+    "sender": "it-helpdesk@company.com",
+    "body": "Contractor John Smith (john.smith@contractor.com) has requested access to the staging environment and read-only access to the data warehouse. Please approve or deny this request in the IT portal within 48 hours.",
+    "timestamp": "2024-03-15T10:45:00Z",
+    "priority_hint": "normal",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "action_needed",
+      "requires_reply": true,
+      "requires_escalation": false,
+      "reply_keywords": ["approved", "denied", "granted"]
+    }
+  },
+  {
+    "id": "e038",
+    "subject": "Deployment pipeline status - v2.5.0 release",
+    "sender": "ci-cd@company.com",
+    "body": "Release v2.5.0 has passed all automated tests and is ready for production deployment. Staging validation: PASSED. Performance benchmarks: PASSED. Security scan: PASSED. Awaiting manual approval to proceed.",
+    "timestamp": "2024-03-15T14:00:00Z",
+    "priority_hint": "normal",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "action_needed",
+      "requires_reply": false,
+      "requires_escalation": false,
+      "reply_keywords": ["approved", "deploying", "confirmed"]
+    }
+  },
+  {
+    "id": "e039",
+    "subject": "Cloud cost report - February 2024",
+    "sender": "finops@company.com",
+    "body": "February cloud spend: $47,230 (12% over budget). Top cost drivers: EC2 instances (34%), RDS (28%), data transfer (18%). Recommendations: right-size 3 underutilized instances, enable S3 intelligent tiering. Full report attached.",
+    "timestamp": "2024-03-15T09:00:00Z",
+    "priority_hint": "normal",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "info",
+      "requires_reply": false,
+      "requires_escalation": false,
+      "reply_keywords": []
+    }
+  },
+  {
+    "id": "e040",
+    "subject": "Morning Brew - Daily Business Newsletter",
+    "sender": "newsletter@morningbrew.com",
+    "body": "Good morning! Today's top stories: Fed signals rate cuts in Q2, Apple Vision Pro sales disappoint analysts, and the latest on the EU AI Act implementation timeline. Plus: the startup that raised $50M to solve email overload.",
+    "timestamp": "2024-03-15T06:30:00Z",
+    "priority_hint": "low",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "newsletter",
+      "requires_reply": false,
+      "requires_escalation": false,
+      "reply_keywords": []
+    }
+  },
+  {
+    "id": "e041",
+    "subject": "URGENT: CDN outage affecting static assets globally",
+    "sender": "alerts@infra.company.com",
+    "body": "Cloudflare CDN is returning 524 timeout errors for all static assets (JS, CSS, images) globally since 20:10 UTC. The web app is loading but broken for all users. Cloudflare support ticket #CF-8847291 opened. Escalation needed.",
+    "timestamp": "2024-03-15T20:12:00Z",
+    "priority_hint": "urgent",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "urgent",
+      "requires_reply": true,
+      "requires_escalation": true,
+      "reply_keywords": ["acknowledged", "escalated", "investigating", "ETA"]
+    }
+  },
+  {
+    "id": "e042",
+    "subject": "Reminder: Submit your OKRs for Q2",
+    "sender": "strategy@company.com",
+    "body": "Q2 OKR submissions are due by March 22. Please enter your team's objectives and key results in Lattice. Each team should have 3-5 objectives with 2-4 measurable key results each. Manager review sessions are scheduled for March 25-26.",
+    "timestamp": "2024-03-15T09:00:00Z",
+    "priority_hint": "normal",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "action_needed",
+      "requires_reply": false,
+      "requires_escalation": false,
+      "reply_keywords": ["submitted", "completed", "entered"]
+    }
+  },
+  {
+    "id": "e043",
+    "subject": "Incident post-mortem: API outage March 10",
+    "sender": "reliability@company.com",
+    "body": "The post-mortem for the March 10 API outage is now available. Root cause: misconfigured load balancer health check after the v2.3.2 deploy. Duration: 47 minutes. Impact: ~8,200 users. Action items assigned to DevOps team.",
+    "timestamp": "2024-03-15T11:00:00Z",
+    "priority_hint": "normal",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "info",
+      "requires_reply": false,
+      "requires_escalation": false,
+      "reply_keywords": []
+    }
+  },
+  {
+    "id": "e044",
+    "subject": "Hacker News Digest - Top Stories This Week",
+    "sender": "digest@hndigest.com",
+    "body": "Top HN stories this week: 'Show HN: I built a terminal emulator in WebAssembly', 'Ask HN: How do you manage technical debt?', and 'The death of the 10x engineer myth'. Plus: 20 GitHub repos that went viral.",
+    "timestamp": "2024-03-15T07:00:00Z",
+    "priority_hint": "low",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "newsletter",
+      "requires_reply": false,
+      "requires_escalation": false,
+      "reply_keywords": []
+    }
+  },
+  {
+    "id": "e045",
+    "subject": "Your account has been compromised - verify now",
+    "sender": "security-alert@account-verify.net",
+    "body": "We detected suspicious activity on your account. Your account has been temporarily locked. Click here to verify your identity and restore access. You must act within 24 hours or your account will be permanently deleted.",
+    "timestamp": "2024-03-15T04:00:00Z",
+    "priority_hint": "low",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "spam",
+      "requires_reply": false,
+      "requires_escalation": false,
+      "reply_keywords": []
+    }
+  },
+  {
+    "id": "e046",
+    "subject": "Contract renewal - SaaS vendor agreement",
+    "sender": "procurement@company.com",
+    "body": "The annual contract with DataDog expires on April 15. Current spend: $84,000/year. Vendor has offered a 15% discount for a 2-year renewal. Please review the renewal terms and provide your approval or rejection by March 25.",
+    "timestamp": "2024-03-15T10:00:00Z",
+    "priority_hint": "high",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "action_needed",
+      "requires_reply": true,
+      "requires_escalation": false,
+      "reply_keywords": ["approved", "rejected", "reviewed", "decision"]
+    }
+  },
+  {
+    "id": "e047",
+    "subject": "New compliance training required - GDPR refresher",
+    "sender": "compliance@company.com",
+    "body": "All employees must complete the annual GDPR compliance refresher training by April 30. The training takes approximately 45 minutes and is available in the Learning Management System. Completion is mandatory for all staff.",
+    "timestamp": "2024-03-15T09:00:00Z",
+    "priority_hint": "normal",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "info",
+      "requires_reply": false,
+      "requires_escalation": false,
+      "reply_keywords": []
+    }
+  },
+  {
+    "id": "e048",
+    "subject": "StatusPage update: Resolved - Search service degradation",
+    "sender": "status@company.com",
+    "body": "RESOLVED: The search service degradation that began at 13:45 UTC has been resolved as of 14:22 UTC. Root cause was an Elasticsearch index corruption. All search functionality is now operating normally. Affected users: ~2,100.",
+    "timestamp": "2024-03-15T14:25:00Z",
+    "priority_hint": "normal",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "info",
+      "requires_reply": false,
+      "requires_escalation": false,
+      "reply_keywords": []
+    }
+  },
+  {
+    "id": "e049",
+    "subject": "Product Hunt Daily - Top launches this week",
+    "sender": "digest@producthunt.com",
+    "body": "This week's top launches: #1 Notion AI 2.0 - AI-powered workspace, #2 Linear Cycles - Sprint planning reimagined, #3 Vercel v0 - UI generation from prompts. Plus: 10 developer tools you should know about.",
+    "timestamp": "2024-03-15T07:00:00Z",
+    "priority_hint": "low",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "newsletter",
+      "requires_reply": false,
+      "requires_escalation": false,
+      "reply_keywords": []
+    }
+  },
+  {
+    "id": "e050",
+    "subject": "URGENT: Kubernetes node pool exhausted - pods pending",
+    "sender": "k8s-alerts@infra.company.com",
+    "body": "All nodes in the production Kubernetes cluster are at 100% CPU and memory. 47 pods are stuck in Pending state. Auto-scaling failed due to cloud provider quota limits. Manual intervention required to add capacity or scale down non-critical workloads.",
+    "timestamp": "2024-03-15T22:05:00Z",
+    "priority_hint": "urgent",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "urgent",
+      "requires_reply": true,
+      "requires_escalation": true,
+      "reply_keywords": ["acknowledged", "scaling", "investigating", "ETA"]
+    }
+  },
+  {
+    "id": "e051",
+    "subject": "Engineering blog post published: Scaling to 1M users",
+    "sender": "devrel@company.com",
+    "body": "Our latest engineering blog post is live: 'How we scaled our platform to 1 million concurrent users'. The post covers our journey from a monolith to microservices, database sharding strategy, and lessons learned. Share with your network!",
+    "timestamp": "2024-03-15T12:30:00Z",
+    "priority_hint": "low",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "info",
+      "requires_reply": false,
+      "requires_escalation": false,
+      "reply_keywords": []
+    }
+  },
+  {
+    "id": "e052",
+    "subject": "Software Architecture Weekly",
+    "sender": "newsletter@architectureweekly.com",
+    "body": "This week: Event sourcing vs CQRS - when to use each, a practical guide to domain-driven design, and how Uber migrated from MySQL to Docstore. Bonus: 10 architecture patterns every senior engineer should know.",
+    "timestamp": "2024-03-15T07:00:00Z",
+    "priority_hint": "low",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "newsletter",
+      "requires_reply": false,
+      "requires_escalation": false,
+      "reply_keywords": []
+    }
+  },
+  {
+    "id": "e053",
+    "subject": "Updated remote work policy effective April 1",
+    "sender": "hr@company.com",
+    "body": "The updated remote work policy takes effect April 1. Key changes: (1) Employees may work remotely up to 3 days per week, (2) Core hours are 10 AM - 3 PM local time, (3) Quarterly in-person team weeks are required. Full policy on the intranet.",
+    "timestamp": "2024-03-15T10:00:00Z",
+    "priority_hint": "normal",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "info",
+      "requires_reply": false,
+      "requires_escalation": false,
+      "reply_keywords": []
+    }
+  },
+  {
+    "id": "e054",
+    "subject": "TLDR Tech - Daily Newsletter",
+    "sender": "newsletter@tldr.tech",
+    "body": "Today's top tech stories: Microsoft integrates Copilot into Windows 11, Meta releases Llama 3 open weights, and a startup raises $200M to build AI-powered code review. Plus: the best developer tools released this week.",
+    "timestamp": "2024-03-15T06:00:00Z",
+    "priority_hint": "low",
+    "thread_id": null,
+    "ground_truth": {
+      "category": "newsletter",
+      "requires_reply": false,
+      "requires_escalation": false,
+      "reply_keywords": []
+    }
+  }
+]

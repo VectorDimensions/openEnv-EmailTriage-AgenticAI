@@ -1,0 +1,27 @@
+name: email-triage-env
+version: "1.0.0"
+description: >
+  An OpenEnv environment simulating real-world email triage.
+  The agent reads an inbox, categorises messages, drafts replies,
+  and escalates urgent items across three difficulty levels.
+tags:
+  - openenv
+  - email
+  - triage
+  - nlp
+  - real-world
+api_version: "1.0"
+tasks:
+  - id: task_easy
+    name: Basic Email Classification
+    difficulty: easy
+  - id: task_medium
+    name: Draft & Prioritise
+    difficulty: medium
+  - id: task_hard
+    name: Full Inbox Zero
+    difficulty: hard
+endpoints:
+  reset: POST /reset
+  step:  POST /step
+  state: GET  /state
