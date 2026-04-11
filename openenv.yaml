@@ -15,12 +15,51 @@ tasks:
   - id: task_easy
     name: Basic Email Classification
     difficulty: easy
+    max_steps: 10
+    grader:
+      type: llm
+      prompt_template: >
+        You are evaluating an AI agent's performance on an email triage task.
+        The agent was given 10 emails and had to classify each one into the correct category
+        (spam, urgent, info, action_needed, newsletter).
+        Review the agent's actions and the final state of the inbox.
+        Score the agent's performance from 0.0 to 1.0, where 1.0 means all emails
+        were correctly classified and 0.0 means none were correct.
+        Return only a float between 0.0 and 1.0.
+
   - id: task_medium
     name: Draft & Prioritise
     difficulty: medium
+    max_steps: 15
+    grader:
+      type: llm
+      prompt_template: >
+        You are evaluating an AI agent's performance on an email triage task.
+        The agent was given 15 emails and had to: (1) classify each email correctly,
+        (2) draft replies for action_needed emails, and (3) escalate all urgent emails.
+        Review the agent's actions and the final state of the inbox.
+        Score the agent's performance from 0.0 to 1.0, where 1.0 means perfect
+        classification, all action_needed emails received replies, and all urgent
+        emails were escalated. Weight: 40% classification, 35% replies, 25% escalation.
+        Return only a float between 0.0 and 1.0.
+
   - id: task_hard
     name: Full Inbox Zero
     difficulty: hard
+    max_steps: 20
+    grader:
+      type: llm
+      prompt_template: >
+        You are evaluating an AI agent's performance on a full inbox zero task.
+        The agent was given 25 emails and had to process all of them optimally within
+        the step budget: classify correctly, reply to action_needed emails, escalate
+        urgent items, and archive low-value mail.
+        Review the agent's actions and the final state of the inbox.
+        Score the agent's performance from 0.0 to 1.0, where 1.0 means perfect
+        inbox zero achieved efficiently. Weight: 30% classification accuracy,
+        25% reply quality, 20% escalation accuracy, 15% efficiency, 10% inbox zero bonus.
+        Return only a float between 0.0 and 1.0.
+
 endpoints:
   reset: POST /reset
   step:  POST /step
